@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tumblewick Vets | Sample website</title>
+<meta name="description" content="A sample website for a made-up vet clinic. The pets watch your cursor, and you can X-ray a puppy.">
+<meta property="og:title" content="Tumblewick Vets, a sample website">
+<meta property="og:description" content="The pets watch your cursor, and you can X-ray a puppy.">
+<meta property="og:image" content="media/share.jpg">
+<meta name="theme-color" content="#ff8a4a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff8a4a'/%3E%3Cg fill='%233b1407'%3E%3Cellipse cx='16' cy='21' rx='6.5' ry='5.4'/%3E%3Ccircle cx='7.6' cy='14.4' r='2.8'/%3E%3Ccircle cx='13' cy='9.4' r='3'/%3E%3Ccircle cx='19' cy='9.4' r='3'/%3E%3Ccircle cx='24.4' cy='14.4' r='2.8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#care">Skip to content</a>
+<p class="sample"><b>Sample website.</b> Tumblewick is a made-up clinic, so nothing here is real vet advice.</p>
+
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="#top">Tumblewick <span>Vets</span></a>
+    <div class="links"><a href="#care">Care</a><a href="#urgent">Is it urgent?</a><a href="#story">Biscuit’s visit</a><a href="#people">People</a></div>
+    <button class="sky" id="sky" type="button" aria-pressed="false"><i aria-hidden="true"></i><span id="skyText">Day</span></button>
+    <a class="btn small" href="#book">Book a visit</a>
+  </nav>
+  <div class="hero-in">
+    <div class="say">
+      <h1 id="h1">We notice the little things.</h1>
+      <p class="lede" id="lede">Pets can’t tell you where it hurts. Our vets watch how they walk, eat and look at you, and work it out from there.</p>
+      <form class="namer" id="namer" autocomplete="off">
+        <label for="pname">What’s your pet called?</label>
+        <span class="field"><input id="pname" name="pname" maxlength="12" placeholder="Bruno" spellcheck="false" enterkeyhint="done"><button type="submit">That’s them</button></span>
+      </form>
+      <p class="treat" id="treat" aria-live="polite">Click anywhere up here to throw a biscuit.</p>
+    </div>
+    <div class="stage"><canvas id="dog" role="img" aria-label="A fluffy white dog in a green bandana who watches your cursor"></canvas></div>
+  </div>
+  <canvas id="crumbs" aria-hidden="true"></canvas>
+</header>
+
+<main>
+<section class="care" id="care">
+  <div class="head"><h2 data-named="Who is {name}?">Who are we seeing?</h2><p>Pick a pet. The whole site follows along.</p></div>
+  <div class="tiles" id="tiles" role="group" aria-label="Choose a pet"></div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+</section>
+
+<section class="urgent" id="urgent">
+  <div class="u-in">
+    <div class="u-ask">
+      <h2>Is this urgent?</h2>
+      <p id="uLead">Tap what’s going on with your dog.</p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="answer" id="answer" data-level="none" aria-live="polite"></div>
+  </div>
+  <p class="fine">These answers are samples for a demo website. If your pet is unwell, call a real vet.</p>
+</section>
+
+<section class="story" id="story">
+  <div class="head"><h2>Biscuit’s first visit</h2><p>One nervous puppy, one missing sock.</p></div>
+  <figure class="scene" data-scene="wait">
+    <div class="pic"><img src="media/wait.webp" width="1440" height="900" alt="A small white puppy sits on a waiting room floor beside its owner’s feet" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+    <figcaption><h3>The waiting room</h3><p>Biscuit wouldn’t eat breakfast, and wouldn’t look at the scales either. We let nervous pets sit on the floor with their person until they’re ready.</p></figcaption>
+  </figure>
+  <figure class="scene xr" data-scene="exam">
+    <div class="pic" id="xray" tabindex="0" role="application" aria-label="X-ray lens. Use the arrow keys to move it over the puppy.">
+      <img src="media/exam.webp" width="1440" height="900" alt="The puppy stands on the exam table" loading="lazy"><canvas aria-hidden="true"></canvas>
+      <div class="film" id="film"><img src="media/xray.webp" width="1440" height="900" alt="" loading="lazy"></div>
+      <div class="ring" id="ring" aria-hidden="true"><span id="ringText">X-ray</span></div>
+    </div>
+    <figcaption><h3>The check-up</h3><p id="xText" aria-live="polite">Move the X-ray over Biscuit. Something in there isn’t a bone.</p></figcaption>
+  </figure>
+  <figure class="scene" data-scene="home">
+    <div class="pic"><img src="media/home.webp" width="1440" height="900" alt="The puppy sits in a sunny meadow with its tongue out, a striped sock beside it" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+    <figcaption><h3>Home by teatime</h3><p>The sock came out the same afternoon. Biscuit went home hungry, and the sock went home washed.</p></figcaption>
+  </figure>
+</section>
+
+<section class="people" id="people">
+  <div class="head"><h2 data-named="Who will look after {name}">Who will look after them</h2></div>
+  <ul>
+    <li><h3>Dr Asha Verrin</h3><p>Surgery, and anything that has been swallowed</p><p class="q">Keeps a drawer of returned socks.</p></li>
+    <li><h3>Dr Tomas Quill</h3><p>Birds, rabbits and other small patients</p><p class="q">Has been taught to whistle by a parrot.</p></li>
+    <li><h3>Dr Noor Halloway</h3><p>Cats, skin and older pets</p><p class="q">Will wait an hour for a cat to leave its box.</p></li>
+    <li><h3>Jem Pascoe</h3><p>Head nurse, nights</p><p class="q">Warms the stethoscope first.</p></li>
+  </ul>
+</section>
+
+<section class="notes" aria-labelledby="nh">
+  <div class="head"><h2 id="nh">Going-home notes</h2></div>
+  <div class="slips">
+    <article><h3>Olive, cat</h3><dl><dt>Came in for</dt><dd>Hiding under the bed for two days</dd><dt>We found</dt><dd>A sore tooth</dd><dt>Goes home with</dt><dd>One tooth fewer, soft food, and her opinion of us</dd></dl></article>
+    <article><h3>Major, rabbit</h3><dl><dt>Came in for</dt><dd>Not finishing his greens</dd><dt>We found</dt><dd>Overgrown back teeth</dd><dt>Goes home with</dt><dd>A trim, more hay, and a check in six weeks</dd></dl></article>
+    <article><h3>Pickle, parrot</h3><dl><dt>Came in for</dt><dd>A new cough</dd><dt>We found</dt><dd>Perfect lungs. He was copying Grandad.</dd><dt>Goes home with</dt><dd>Nothing. Grandad was sent to his own doctor.</dd></dl></article>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="peek" aria-hidden="true"><canvas data-pet="cat"></canvas><canvas data-pet="dog"></canvas><canvas data-pet="rabbit"></canvas></div>
+  <form class="card" id="bform" novalidate>
+    <h2 data-named="Book a visit for {name}">Book a visit</h2>
+    <div class="grid">
+      <label>Pet’s name<input name="pet" id="bpet" maxlength="12" autocomplete="off"></label>
+      <label>Kind of pet<select name="kind" id="bkind"><option value="dog">Dog</option><option value="cat">Cat</option><option value="rabbit">Rabbit</option><option value="parrot">Parrot</option></select></label>
+      <label>Day<select name="day" id="bday"></select></label>
+      <label>Time<select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+    </div>
+    <button class="btn" type="submit" id="bgo">Book the visit</button>
+    <p class="done" id="done" role="status">This is a demo form. Nothing you type is sent or saved.</p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p class="mark">Tumblewick <span>Vets</span></p>
+  <p>A portfolio sample. The clinic, the people and the patients are all made up, and every picture was made for this site.</p>
+  <a href="#top">Back to the dog</a>
+</footer>
+<script src="pets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
